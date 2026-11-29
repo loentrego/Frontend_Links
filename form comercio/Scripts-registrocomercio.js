@@ -6,7 +6,20 @@
   const R = window.Registro;
   const $ = (id) => document.getElementById(id);
   const form = $('registroForm'), btn = $('submitBtn'), aviso = $('aviso');
-  const MUNICIPIOS = { bogota: 'Bogotá', funza: 'Funza', soacha: 'Soacha' };
+  // Municipios: en el dominio real son las áreas activas de la base (las de GitHub Pages son solo de ejemplo)
+  const nombreMunicipio = () => form.querySelector('input[name="municipio"]:checked')?.nextElementSibling?.textContent || '';
+  if (!R.demo) {
+    fetch('/api/publico/info?sitio=app').then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d || !Array.isArray(d.areas) || !d.areas.length) return;
+      const seg = form.querySelector('[aria-labelledby="lbl-municipio"]');
+      seg.innerHTML = '';
+      d.areas.forEach((a, i) => {
+        const l = document.createElement('label'), inp = document.createElement('input'), sp = document.createElement('span');
+        inp.type = 'radio'; inp.name = 'municipio'; inp.value = a.nombre; inp.checked = i === 0; sp.textContent = a.nombre;
+        l.append(inp, sp); seg.append(l);
+      });
+    }).catch(() => {});
+  }
   const TIPOS = { comercio: 'Tienda o local', ecommerce: 'Tienda en línea', sector_publico: 'Entidad pública' };
 
   const avisar = (texto, tono = 'info') => { aviso.textContent = texto; aviso.dataset.tono = tono; aviso.hidden = !texto; };
@@ -48,7 +61,7 @@
       nombre: $('nombre').value.trim(),
       tipo: form.tipo.value,
       direccion: $('direccion').value.trim(),
-      municipio: form.municipio.value,
+      municipio: nombreMunicipio(),
       celular: R.soloDigitos($('celular').value),
       correo: $('correo').value.trim().toLowerCase(),
       usuario: $('usuario').value.trim(),
@@ -56,7 +69,7 @@
       acepta_datos: true,
     };
 
-    btn.disabled = true; btn.querySelector('span').textContent = 'Creando cuenta…';
+    btn.disabled = true; btn.querySelector('span').textContent = 'Ubicando la dirección…';
     const r = await R.enviar(datos);
     if (!r.ok) {
       Object.entries(r.campos || {}).forEach(([id, txt]) => R.marcar(id, true, txt));
@@ -68,7 +81,7 @@
 
     $('sum-nombre').textContent = datos.nombre;
     $('sum-tipo').textContent = TIPOS[datos.tipo];
-    $('sum-direccion').textContent = `${datos.direccion} · ${MUNICIPIOS[datos.municipio]}`;
+    $('sum-direccion').textContent = `${datos.direccion} · ${datos.municipio}`;
     $('sum-contacto').textContent = `${R.formatoCelular(datos.celular)} · ${datos.correo}`;
     $('sum-usuario').textContent = datos.usuario;
     form.hidden = true;
