@@ -2,7 +2,7 @@
 //  Mismo diseño y funcionamiento que el registro de comercio.
 //  Envía a POST /api/registro/:token:
 //  { rol:"repartidor", nombre, documento (cédula de ciudadanía), celular, correo,
-//    usuario, password, acepta_datos }
+//    contacto_emergencia_nombre, contacto_emergencia_celular, usuario, password, acepta_datos }
 //  Sin datos de vehículo; la zona la asigna el administrador en el panel.
 (() => {
   'use strict';
@@ -20,6 +20,7 @@
 
   R.contrasena('password', 'togglePass', form.querySelector('.meter'));
   $('celular').addEventListener('input', (e) => { e.target.value = R.formatoCelular(e.target.value); });
+  $('em-celular').addEventListener('input', (e) => { e.target.value = R.formatoCelular(e.target.value); });
   $('documento').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); });
   $('usuario').addEventListener('input', (e) => { e.target.value = e.target.value.toLowerCase().replace(/\s/g, ''); });
 
@@ -28,6 +29,8 @@
     documento: () => R.marcar('documento', !/^[0-9]{6,10}$/.test($('documento').value)),
     celular: () => R.marcar('celular', !R.celularOk($('celular').value)),
     correo: () => R.marcar('correo', !R.correoOk($('correo').value)),
+    'em-nombre': () => R.marcar('em-nombre', $('em-nombre').value.trim().length < 3),
+    'em-celular': () => R.marcar('em-celular', !R.celularOk($('em-celular').value) || R.soloDigitos($('em-celular').value) === R.soloDigitos($('celular').value)),
     usuario: () => R.marcar('usuario', !R.usuarioOk($('usuario').value)),
     password: () => R.marcar('password', $('password').value.length < 8),
     datos: () => R.marcar('datos', !$('datos').checked),
@@ -50,6 +53,8 @@
       documento: $('documento').value,
       celular: R.soloDigitos($('celular').value),
       correo: $('correo').value.trim().toLowerCase(),
+      contacto_emergencia_nombre: $('em-nombre').value.trim().replace(/\s+/g, ' '),
+      contacto_emergencia_celular: R.soloDigitos($('em-celular').value),
       usuario: $('usuario').value.trim(),
       password: $('password').value,
       acepta_datos: true,
@@ -68,6 +73,7 @@
     $('sum-nombre').textContent = datos.nombre;
     $('sum-doc').textContent = `C.C. ${datos.documento}`;
     $('sum-contacto').textContent = `${R.formatoCelular(datos.celular)} · ${datos.correo}`;
+    $('sum-emergencia').textContent = `${datos.contacto_emergencia_nombre} · ${R.formatoCelular(datos.contacto_emergencia_celular)}`;
     $('sum-usuario').textContent = datos.usuario;
     form.hidden = true;
     $('successState').hidden = false;

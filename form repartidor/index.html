@@ -72,9 +72,27 @@
         </div>
       </fieldset>
 
-      <!-- 2. Acceso -->
+      <!-- 2. Contacto de emergencia -->
       <fieldset class="block">
-        <legend><span class="n">2</span>Crea tus datos de acceso</legend>
+        <legend><span class="n">2</span>Contacto de emergencia</legend>
+        <p class="hint acceso-sub">A quién llamamos si te pasa algo en la calle. Solo lo usamos en una emergencia.</p>
+        <div class="row">
+          <div class="field">
+            <label for="em-nombre">Nombre</label>
+            <input class="input" type="text" id="em-nombre" name="em-nombre" placeholder="Ej. Marta Restrepo (mamá)" autocomplete="off" maxlength="60" required>
+            <p class="err" id="err-em-nombre">Escribe el nombre de tu contacto.</p>
+          </div>
+          <div class="field">
+            <label for="em-celular">Celular</label>
+            <input class="input" type="tel" id="em-celular" name="em-celular" placeholder="310 987 6543" inputmode="numeric" autocomplete="off" maxlength="12" required>
+            <p class="err" id="err-em-celular">10 dígitos, empieza por 3 y distinto al tuyo.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 3. Acceso -->
+      <fieldset class="block">
+        <legend><span class="n">3</span>Crea tus datos de acceso</legend>
         <p class="hint acceso-sub">Elige tú el usuario y la contraseña con los que vas a entrar a la app.</p>
         <div class="row">
           <div class="field">
@@ -119,6 +137,7 @@
         <dl>
           <div><dt>Zona</dt><dd>Te la asigna LoEntrego</dd></div>
           <div><dt>Contacto</dt><dd id="sum-contacto"></dd></div>
+          <div><dt>Emergencia</dt><dd id="sum-emergencia"></dd></div>
           <div><dt>Usuario</dt><dd id="sum-usuario"></dd></div>
         </dl>
       </div>
@@ -133,6 +152,6 @@
 </div>
 
 <script src="../registro-comun.js?v=1"></script>
-<script src="Scripts-registrorepartidor.js?v=7"></script>
+<script src="Scripts-registrorepartidor.js?v=8"></script>
 </body>
 </html>
