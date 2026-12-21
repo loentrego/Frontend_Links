@@ -78,7 +78,7 @@
     form.hidden = true;
     $('successState').hidden = false;
     // El final del registro se celebra en grande: es el comienzo con LoEntrego (sale del botón de crear la cuenta)
-    window.Celebra?.fiesta({ desde: btn, kicker: 'Repartidor registrado', titulo: '¡Bienvenido al equipo!', sub: 'Tu cuenta ya está lista. Entra a la app con tu usuario y tu contraseña.', boton: 'Ver mi registro', duracion: 3800 });
+    window.Celebra?.fiesta({ desde: btn, titulo: '¡Bienvenido!' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();
