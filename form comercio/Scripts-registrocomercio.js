@@ -86,6 +86,8 @@
     $('sum-usuario').textContent = datos.usuario;
     form.hidden = true;
     $('successState').hidden = false;
+    // El final del registro se celebra en grande: es el comienzo con LoEntrego (sale del botón de crear la cuenta)
+    window.Celebra?.fiesta({ desde: btn, kicker: 'Comercio registrado', titulo: '¡Bienvenido a LoEntrego!', sub: 'Tu comercio ya está activo. Entra a la app y crea tu primer pedido.', boton: 'Ver mi registro', duracion: 3800 });
     $('successState').querySelector('h2').focus?.();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });

@@ -9,6 +9,7 @@ Páginas sueltas que se comparten por enlace.
 | `form admin/` | Registro de administrador con el enlace de un solo uso que genera el panel de sistema (cuenta técnica). | El mismo diseño, en 2 bloques: datos y acceso. Contraseña de mínimo 10 caracteres con letras y números y compromiso de reserva de los datos. |
 | `links/` | Página de enlaces (para la bio de Instagram, etc.). | Perfil arriba (foto, @loentrego con sello, bio y "En ruta ahora"); pensada para los comercios (unir su comercio, cotizar y ver condiciones): los enlaces son paradas que el cometa recorre solo. Contacto por Instagram y Facebook. Una sola pantalla sin scroll. |
 | `registro-comun.js` | Lo que comparten los tres formularios: token, API, validaciones, celular y contraseña. | — |
+| `celebra.js` | La celebración al terminar el registro (la misma de la app: color desde el botón, confeti, acorde suave). Copia de `Frontend_AppWeb/Scripts/celebra.js`. | — |
 
 ## Formularios de registro
 
